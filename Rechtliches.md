@@ -77,8 +77,3 @@ Diese Webseite wird auf [Eigenem Server / Name des Hosters einfügen] gehostet.
 ## Wichtiger Hinweis
 
 > ⚠️ Die bereitgestellten Vorlagen sind eine **Orientierungshilfe** und ersetzen keine Rechtsberatung. Für eine verbindliche rechtliche Prüfung wende dich an einen Anwalt oder die Wirtschaftskammer Österreich (WKO).
-
-**Nützliche Links:**
-- [WKO Impressum-Generator](https://www.wko.at/service/wirtschaftsrecht-gewerberecht/muster-impressum.html)
-- [Datenschutzbehörde Österreich](https://www.dsb.gv.at/)
-- [RIS – Rechtsinformationssystem](https://www.ris.bka.gv.at/)
