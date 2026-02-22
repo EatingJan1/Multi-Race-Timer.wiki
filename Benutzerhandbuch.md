@@ -16,10 +16,22 @@ Diese Seite richtet sich an **Anwender** (Zeitnehmer, Veranstalter), die das Sys
 ## 2. Rennen erstellen
 
 1. Klicke auf das **„+"** (Neu) Symbol in der Steuerleiste
-2. Gib einen Namen für das Rennen ein (z.B. `Lauf_2026`)
+2. Wähle Hochladen oder Leere Tabelle und vergebe einen namen
 3. Das Rennen erscheint in der Auswahlliste
 
-> ℹ️ Leerzeichen im Namen werden automatisch durch Unterstriche ersetzt.
+### Per CSV/Excel importieren
+
+1. Klicke auf das **Import-Symbol** (Neu-Button)
+2. Wähle eine `.csv` oder `.xlsx` Datei aus
+3. Bei `.xlsx` müssen die Spalten Überschriften haben:
+   - `Name` oder `Full Name` → Name
+   - `Startnummer`, `Startnr.` oder `#` → Startnummer
+   - `Kategorie` oder `Tags` → Kategorien
+4. Bei `.csv` ist werden keine Überschriften verwendet
+   - Erste Spalte → Name
+   - Zweite Spalte → Startnummer
+   - Dritte Spalte → Kategorien
+
 
 ---
 
@@ -31,14 +43,7 @@ Diese Seite richtet sich an **Anwender** (Zeitnehmer, Veranstalter), die das Sys
 2. Klicke auf **„+ Teilnehmer hinzufügen"**
 3. Fülle Name, Startnummer und Kategorien aus
 
-### Per CSV/Excel importieren
 
-1. Klicke auf das **Import-Symbol** (Neu-Button)
-2. Wähle eine `.csv` oder `.xlsx` Datei aus
-3. Die Spalten werden automatisch erkannt:
-   - `Name` oder `Full Name` → Name
-   - `Startnummer`, `Startnr.` oder `#` → Startnummer
-   - `Kategorie` oder `Tags` → Kategorien
 
 ### Teilnehmer bearbeiten
 
@@ -50,10 +55,12 @@ Im Bearbeitungs-Modus erscheint in jeder Zeile ein ✏️-Symbol.
 
 ### Ablauf
 
-1. Wähle einen Teilnehmer aus der Liste (Klick auf die Zeile)
+1. Wähle einen Teilnehmer aus der Liste (Klick auf die Zeile oder Pfeiltasten)
 2. Der Teilnehmer erscheint im **Aktiv-Bereich** oben
 3. Drücke **„START DRÜCKEN"** → Startzeit wird gespeichert
 4. Drücke **„STOP DRÜCKEN"** → Endzeit und Dauer werden berechnet
+
+`Start und Stop kann auch über die Leertaste aktiviert werden´
 
 ### Verzögerter Start (Beep-Countdown)
 
@@ -62,6 +69,7 @@ Aktiviere im Einstellungs-Menü **„Verzögerter Start"**. Nach dem Drücken er
 ### Zeiten manuell korrigieren
 
 Im Bearbeitungs-Modus kannst du Start- und Endzeiten direkt in der Tabelle bearbeiten.
+**⚠️ Coming soon **
 
 ---
 
@@ -78,6 +86,7 @@ Im Einstellungs-Menü (Zahnrad) → **„Status des Rennens"**:
 | Status | Beschreibung |
 |---|---|
 | **Vorbereitung (Privat)** | Rennen ist nur für Admins sichtbar |
+| **Kiosk Modus** | Anmeldung nur im Kiosk Modus möglich |
 | **Anmeldung Offen** | Öffentliche Anmeldung ist möglich |
 | **Anmeldung geschlossen** | Anmeldung gesperrt, Teilnehmerliste öffentlich |
 | **Rennen Beendet** | Ergebnisliste ist öffentlich einsehbar |
@@ -85,12 +94,20 @@ Im Einstellungs-Menü (Zahnrad) → **„Status des Rennens"**:
 
 ---
 
-## 7. Spalten konfigurieren
+## 7. Anmeldung
+
+Über das Einstellungs-Menü kann du dir dein eigenes Anmelde Formular konfigurieren.
+
+Über dieses können ein Startnummer Bereich festgelegt werden, Name usw. Automatisch ins Rennen Eingepflegt werden.
+Die Formulare können dann im Bearbeitungsbereich aufgerufen werden.
+
+
+## 8. Spalten konfigurieren
 
 Im Einstellungs-Menü kannst du Spalten ein-/ausblenden und per **Drag & Drop** neu anordnen.
 
 ---
 
-## 8. Abmelden
+## 9. Abmelden
 
 Einstellungs-Menü (Zahnrad) → **„Abmelden"**
