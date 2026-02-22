@@ -4,7 +4,7 @@
 
 ## Admin-Zugangsdaten
 
-Die Admin-Zugangsdaten werden in der Datei `users.json` im Hauptverzeichnis gespeichert.
+Die Admin-Zugangsdaten werden in der Datei `var/users.json` im Hauptverzeichnis gespeichert.
 
 ### Standardwerte
 
