@@ -65,7 +65,9 @@ Im Bearbeitungs-Modus erscheint in jeder Zeile ein ✏️-Symbol. Dort lassen si
 
 Wird ein bereits beendeter Teilnehmer erneut gestartet, beginnt ein neuer Lauf (alte End-Zeit und Dauer werden verworfen).
 
-Die Tabelle aktualisiert sich regelmäßig von selbst – mehrere Zeitnehmer können also gleichzeitig an verschiedenen Geräten arbeiten (z. B. einer am Start, einer im Ziel).
+Die Tabelle aktualisiert sich alle 2 Sekunden von selbst – mehrere Zeitnehmer können also gleichzeitig an verschiedenen Geräten arbeiten (z. B. einer am Start, einer im Ziel). Ist der Tab im Hintergrund, pausiert die Aktualisierung und holt beim Zurückkehren sofort nach.
+
+Wird währenddessen auf einem Gerät die Tabelle bearbeitet (Name, Kategorie, Löschen …), gehen Zeiten, die ein anderes Gerät inzwischen gestoppt hat, und neue Online-Anmeldungen dabei nicht verloren.
 
 ### Verzögerter Start (Beep-Countdown)
 
