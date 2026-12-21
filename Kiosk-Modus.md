@@ -10,7 +10,7 @@ Der Kiosk-Modus ermöglicht es Teilnehmern, sich selbst auf einem Tablet vor Ort
 2. Setze den Status auf **„Kiosk Anmeldung"** (Einstellungen → Renn-Einstellungen) und speichere
 3. Unter **Event & Anmeldung → Tablet-Kiosk Modus**:
    - **Starten** öffnet das Anmeldeformular in einem neuen Tab – ideal direkt auf dem Tablet
-   - **Show QR** zeigt einen QR-Code mit dem Kiosk-Link zum Scannen und einen Button zum Kopieren des Links
+   - **Show QR** zeigt einen QR-Code mit dem Kiosk-Link zum Scannen und einen Button zum Kopieren des Links. Der QR-Code wird direkt im Browser erzeugt; der Link mit dem Kiosk-Key geht an keinen fremden Dienst.
 
 Beim ersten Start wird für das Rennen automatisch ein zufälliger Kiosk-Key erzeugt (Recht `can_edit_settings` nötig). Der Link hat die Form:
 

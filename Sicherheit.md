@@ -8,7 +8,7 @@ Ein Standardpasswort gibt es nicht mehr. Der erste Admin wird über `ADMIN_USER`
 
 - Passwörter müssen mindestens **8 Zeichen** lang sein.
 - Passwörter werden nur als Hash gespeichert (`scrypt`/`pbkdf2` über Werkzeug). Alte Klartext-Passwörter aus früheren Versionen werden beim Migrieren automatisch gehasht.
-- Eigenes Passwort ändern: **Einstellungen → Mein Profil**.
+- Eigenes Passwort ändern: **Einstellungen → Mein Profil** (aktuelles Passwort nötig; andere Sitzungen werden dabei abgemeldet).
 
 ---
 
@@ -73,13 +73,13 @@ Hinter einem eigenen Reverse Proxy sieht das Backend sonst nur die IP des Proxys
 | Endpunkt | Beschreibung |
 |---|---|
 | `GET /public/info` | App-Version, Laufzeitumgebung |
-| `GET /public/races` | Rennen für die Startseite (ohne versteckte und Kiosk-Rennen) |
-| `GET /public/race/<rennen>` | Teilnehmer + Einstellungen (versteckt → nur eingeloggt, Kiosk → nur mit Key) |
+| `GET /public/races` | Rennen für die Startseite (ohne Ausgeblendet, Privat/Vorbereitung und Kiosk) |
+| `GET /public/race/<rennen>` | Einstellungen, Teilnehmer nur bei **Beendet** (Ausgeblendet/Vorbereitung → nur eingeloggt, Kiosk → nur mit Key) |
 | `GET /public/settings/<rennen>` | nur Einstellungen, gleiche Regeln |
 | `GET /public/results/<rennen>` | Ergebnisse – nur bei Status **Beendet** |
-| `POST /public/register/<rennen>` | Anmeldung – nur bei **Anmeldung offen** oder **Kiosk** (mit Key) |
-| `POST /public/kiosk/register/<rennen>` | Kiosk-Daten mit Key abrufen |
-| `GET /public/template/<rennen>` | PDF-Vorlage des Anmeldeformulars |
+| `POST /public/register/<rennen>` | Anmeldung – nur bei **Anmeldung offen** oder **Kiosk** (mit Key); bei Vorbereitung nur eingeloggt |
+| `POST /public/kiosk/register/<rennen>` | Kiosk-Einstellungen mit Key abrufen (ohne Teilnehmernamen) |
+| `GET /public/template/<rennen>` | PDF-Vorlage des Anmeldeformulars (Ausgeblendet/Vorbereitung → nur eingeloggt) |
 
 ### Geschützte Endpunkte
 

@@ -89,14 +89,14 @@ Einstellungen → **Renn-Einstellungen → „Status des Rennens"**:
 
 | Status | Startseite | Anmeldung | Teilnehmer-/Ergebnisliste |
 |---|---|---|---|
-| **Privat/Vorbereitung** | sichtbar (Badge „Vorbereitung") | nein | Teilnehmerliste abrufbar ¹ |
+| **Privat/Vorbereitung** | nicht sichtbar | nur eingeloggt (zum Testen) | nur für eingeloggte Benutzer |
 | **Anmeldung Offen** | sichtbar | öffentlich möglich | – |
 | **Kiosk Anmeldung** | nicht sichtbar | nur über den Kiosk-Link (siehe [Kiosk-Modus](Kiosk-Modus)) | – |
-| **Anmelde-Stopp** | sichtbar | gesperrt | Teilnehmerliste öffentlich |
+| **Anmelde-Stopp** | sichtbar | gesperrt | – |
 | **Ausgeblendet** | nicht sichtbar | gesperrt | nur für eingeloggte Benutzer |
 | **Beendet** | sichtbar unter Ergebnissen | gesperrt | offizielle Ergebnisliste öffentlich |
 
-¹ Trotz der Bezeichnung „Privat" ist ein Rennen in Vorbereitung derzeit auf der Startseite sichtbar und seine Teilnehmerliste öffentlich abrufbar. Wer ein Rennen wirklich verbergen will, nutzt **Ausgeblendet**.
+Teilnehmernamen sind für Besucher erst bei **Beendet** sichtbar. Eingeloggte Benutzer können ein Rennen in Vorbereitung über die Vorschau weiterhin ansehen und testweise anmelden.
 
 ### Startnummern-Bereich
 

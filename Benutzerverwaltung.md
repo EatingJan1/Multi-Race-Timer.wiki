@@ -23,6 +23,8 @@ Beim Bearbeiten kann das Passwort leer bleiben – dann bleibt das bisherige erh
 
 **Einstellungen → Mein Profil**
 
+Dazu wird immer das **aktuelle Passwort** abgefragt. Nach der Änderung sind alle anderen Geräte, auf denen der Benutzer angemeldet war, automatisch abgemeldet. Das gilt auch, wenn ein Admin oder Manager das Passwort eines Benutzers neu setzt. Nach 5 falschen Eingaben des aktuellen Passworts ist die Änderung für 5 Minuten gesperrt.
+
 ---
 
 ## Berechtigungen

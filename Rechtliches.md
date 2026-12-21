@@ -83,10 +83,9 @@ Das Frontend lädt Bibliotheken und Schriften von Drittanbietern. Dabei wird die
 | Anbieter | Zweck |
 |---|---|
 | jsDelivr (`cdn.jsdelivr.net`) | Excel-Export, PDF-Erzeugung, Unterschriften-Feld |
-| cdnjs / Cloudflare (`cdnjs.cloudflare.com`) | PDF-Vorschau (pdf.js) |
+| cdnjs / Cloudflare (`cdnjs.cloudflare.com`) | PDF-Vorschau (pdf.js), QR-Code-Bibliothek (nur im Admin-Bereich) |
 | Iconify (`code.iconify.design`, Icon-API) | Symbole |
 | Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | Schriftarten |
-| QR Server (`api.qrserver.com`) | QR-Code für den Kiosk-Link (nur im Admin-Bereich) |
 
 Diese Dienste werden in der mitgelieferten Datenschutzerklärung **nicht** genannt. Entweder in Abschnitt 3 (Empfänger) ergänzen oder die Dateien selbst hosten.
 
