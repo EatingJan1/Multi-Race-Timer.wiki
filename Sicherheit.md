@@ -74,6 +74,7 @@ Hinter einem eigenen Reverse Proxy sieht das Backend sonst nur die IP des Proxys
 | Endpunkt | Beschreibung |
 |---|---|
 | `GET /public/info` | App-Version, Laufzeitumgebung |
+| `GET /public/time` | Serverzeit für den Uhrabgleich der Geräte |
 | `GET /public/races` | Rennen für die Startseite (ohne Ausgeblendet, Privat/Vorbereitung und Kiosk) |
 | `GET /public/race/<rennen>` | Einstellungen, Teilnehmer nur bei **Beendet** (Ausgeblendet/Vorbereitung → nur eingeloggt, Kiosk → nur mit Key) |
 | `GET /public/settings/<rennen>` | nur Einstellungen, gleiche Regeln |

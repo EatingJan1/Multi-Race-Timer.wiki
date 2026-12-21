@@ -69,9 +69,11 @@ Die Tabelle aktualisiert sich alle 2 Sekunden von selbst – mehrere Zeitnehmer 
 
 Wird währenddessen auf einem Gerät die Tabelle bearbeitet (Name, Kategorie, Löschen …), gehen Zeiten, die ein anderes Gerät inzwischen gestoppt hat, und neue Online-Anmeldungen dabei nicht verloren.
 
+**Uhrzeit der Geräte:** Alle Geräte rechnen mit der Uhrzeit des Servers, nicht mit ihrer eigenen. Beim Öffnen und danach alle 5 Minuten gleicht jedes Gerät seine Uhr automatisch ab. Start am einen und Stopp am anderen Gerät ergeben so eine korrekte Laufzeit, auch wenn die Geräteuhren unterschiedlich gehen. Weicht eine Geräteuhr mehr als 2 Sekunden ab, erscheint ein Hinweis; die Zeiten werden trotzdem korrigiert. Wie genau der Abgleich ist, zeigt der Tooltip über der großen Zeitanzeige.
+
 ### Verzögerter Start (Beep-Countdown)
 
-Aktiviere in den Einstellungen **„Verzögerter Start"**. Nach dem Drücken auf Start ertönt ein Countdown-Signal, die Zeit startet **3 Sekunden** später.
+Aktiviere in den Einstellungen **„Verzögerter Start"**. Nach dem Drücken auf Start ertönt ein Countdown-Signal, die Zeit startet **genau 3 Sekunden** nach dem Tastendruck – auch wenn das Gerät gerade langsam ist oder der Tab im Hintergrund liegt.
 
 ### Zeiten manuell korrigieren
 
