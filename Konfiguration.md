@@ -43,7 +43,7 @@ Eine Datei `users.json` gibt es nicht mehr – Benutzer und Passwort-Hashes lieg
 | `MAX_CONTENT_LENGTH` | `12582912` (12 MB) | Maximale Größe einer Anfrage |
 | `TRUST_PROXY_HEADERS` | `false` (Docker: `true`) | Nur auf `true` setzen, wenn **genau ein** vertrauenswürdiger Proxy vor dem Backend steht. Dann wird für Rate-Limits und Login-Sperre die IP aus `X-Forwarded-For` verwendet. In `docker-compose.yml` ist das nginx-Frontend dieser Proxy, daher steht es dort auf `true`. |
 | `DISABLE_SELF_UPDATE` | `true` (Docker) | Schaltet die Update-Funktion in der Oberfläche ab |
-| `DISABLE_SWAGGER_DOC` | `false` | `true` blendet die Swagger-API-Doku (`/` und `/openapi.json`) aus |
+| `DISABLE_SWAGGER_DOC` | `false` (Docker: `true`) | `true` blendet die Swagger-API-Doku (`/` und `/openapi.json`) aus. In `docker-compose.yml` standardmäßig aus; zum Entwickeln `DISABLE_SWAGGER_DOC=false` setzen. |
 
 > ℹ️ In der mitgelieferten `docker-compose.yml` werden nur `SECRET_KEY`, `ADMIN_USER`, `ADMIN_PASS`, `CORS_ALLOWED_ORIGINS` und `SESSION_COOKIE_SECURE` aus `.env` an den Container durchgereicht. Für weitere Variablen den `environment:`-Block des Backends ergänzen.
 

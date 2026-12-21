@@ -48,7 +48,8 @@ Für den produktiven Betrieb ist HTTPS **dringend empfohlen**, sonst gehen Passw
 | **Formular-HTML** | das im Formular-Designer erstellte HTML wird serverseitig auf erlaubte Elemente gefiltert (keine Skripte, Event-Handler oder `javascript:`-Links), auch bei schon gespeicherten Formularen |
 | **Rechte pro Rennen** | Manager können auch pro Rennen nur Rechte vergeben, die sie für dieses Rennen selbst haben |
 | **Kiosk-Key** | zufälliges Token pro Rennen, zeitkonstant verglichen, nie in öffentlichen Antworten enthalten |
-| **Security-Header** | nginx: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy; Backend zusätzlich COOP |
+| **Security-Header** | nginx: CSP (Skripte nur von der eigenen Seite und festen CDNs, kein `unsafe-inline`/`unsafe-eval`), HSTS (wirkt, sobald die Seite per HTTPS ausgeliefert wird), X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy – für alle Seiten, Skripte und Styles; Backend zusätzlich COOP |
+| **CDN-Bibliotheken** | feste Versionen mit Integritätsprüfung (SRI): eine veränderte Datei auf dem CDN wird vom Browser nicht ausgeführt |
 | **Container** | `no-new-privileges`, Backend-Port nur lokal gebunden |
 
 > ℹ️ Die Rate-Limits liegen im Speicher des Backend-Prozesses. Das Backend läuft daher bewusst mit **einem** Worker; ein Neustart setzt die Zähler zurück.
@@ -85,4 +86,4 @@ Hinter einem eigenen Reverse Proxy sieht das Backend sonst nur die IP des Proxys
 
 Alle Endpunkte unter `/race/` und `/auth/users`, `/auth/profile`, `/auth/update/*` erfordern einen Login **und** die passende Berechtigung (z. B. `can_start` für Start, `can_edit_settings` für Einstellungen). Details: [Benutzer & Rechte](Benutzerverwaltung).
 
-Die vollständige API-Beschreibung zeigt die Swagger-Oberfläche unter `http://<server>:5002/`. Wer sie nicht öffentlich anbieten will, setzt `DISABLE_SWAGGER_DOC=true`.
+Die vollständige API-Beschreibung zeigt die Swagger-Oberfläche unter `http://<server>:5002/`. Im Docker-Setup ist sie standardmäßig aus (`DISABLE_SWAGGER_DOC=true`).

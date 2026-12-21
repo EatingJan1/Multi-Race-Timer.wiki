@@ -26,4 +26,4 @@ Das System besteht aus zwei Teilen:
 - **Backend** (Python/FastAPI, Daten in SQLite): REST API auf Port `5002`
 - **Frontend** (HTML/JS, ohne Build-Schritt): auf Port `80` (Docker, nginx) oder `8000` (lokal)
 
-Im Docker-Betrieb erreicht das Frontend die API über `/api/` – nginx leitet intern an das Backend weiter. Die interaktive API-Dokumentation (Swagger) ist direkt unter `http://<server>:5002/` erreichbar.
+Im Docker-Betrieb erreicht das Frontend die API über `/api/` – nginx leitet intern an das Backend weiter. Die interaktive API-Dokumentation (Swagger) ist im Docker-Betrieb standardmäßig ausgeschaltet; mit `DISABLE_SWAGGER_DOC=false` ist sie direkt unter `http://<server>:5002/` erreichbar.
