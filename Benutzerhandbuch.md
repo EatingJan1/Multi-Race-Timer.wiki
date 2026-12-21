@@ -73,7 +73,9 @@ Wird währenddessen auf einem Gerät die Tabelle bearbeitet (Name, Kategorie, L�
 
 ### Verzögerter Start (Beep-Countdown)
 
-Aktiviere in den Einstellungen **„Verzögerter Start"**. Nach dem Drücken auf Start ertönt ein Countdown-Signal, die Zeit startet **genau 3 Sekunden** nach dem Tastendruck – auch wenn das Gerät gerade langsam ist oder der Tab im Hintergrund liegt.
+Aktiviere in den Einstellungen **„Verzögerter Start"**. Nach dem Drücken auf Start ertönt ein Countdown-Signal, Nach drei kurzen Pieptönen kommt ein langer, hoher „Go“-Ton – genau in diesem Moment startet die Zeit. Die Startzeit wird aus der tatsächlichen Wiedergabe des Tons berechnet; Verzögerungen beim Abspielen oder ein langsames Gerät verschieben sie nicht. Kann der Ton nicht abgespielt werden, erscheint ein Hinweis und die Zeit startet ohne Ton nach 3 Sekunden.
+
+> Bei Bluetooth-Lautsprechern kommt der Ton technisch bedingt etwas später aus dem Lautsprecher (oft 0,1–0,3 s). Für genaue Starts einen kabelgebundenen oder den eingebauten Lautsprecher verwenden.
 
 ### Zeiten manuell korrigieren
 
