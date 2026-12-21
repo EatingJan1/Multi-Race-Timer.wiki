@@ -53,7 +53,7 @@ Der App-Name erscheint im Browser-Tab und bei der PWA-Installation.
 
 ## Farben & Design anpassen
 
-Das Farbschema ist über CSS-Variablen in `frontend/css/variables.css` steuerbar (die übrigen Stylesheets liegen in `frontend/css/` und werden über `frontend/style.css` eingebunden):
+Das Farbschema ist über CSS-Variablen in `frontend/css/variables.css` steuerbar. Die übrigen Stylesheets liegen ebenfalls in `frontend/css/` und werden in `index.html` einzeln per `<link>` eingebunden (Impressum und Datenschutz laden nur die nötigen):
 
 ```css
 :root {
