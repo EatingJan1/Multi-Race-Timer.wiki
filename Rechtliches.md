@@ -4,76 +4,95 @@ Diese Seite richtet sich an **Betreiber** der App, die sie öffentlich zugängli
 
 ---
 
-## Impressum (Österreich, ECG)
+## Impressum
 
-Gemäß **§ 5 ECG** (E-Commerce-Gesetz) und **§ 25 Mediengesetz** ist ein Impressum für öffentlich zugängliche Webseiten in Österreich verpflichtend.
+In Österreich ist ein Impressum für öffentlich zugängliche Webseiten nach **§ 5 ECG** (E-Commerce-Gesetz) und **§ 25 Mediengesetz** verpflichtend, in Deutschland nach **§ 5 DDG**.
 
 Die App enthält eine vorgefertigte Impressum-Seite unter `frontend/impressum.html` mit drei Varianten:
 
 | Variante | Für wen |
 |---|---|
-| **A: Verein** | Sportvereine mit ZVR-Zahl (Standard, aktiv) |
-| **B: Unternehmen** | Gewerbetreibende mit UID-Nummer |
+| **A: Eingetragener Verein** | Sportvereine (Standard, aktiv) |
+| **B: Unternehmen / Gewerbetreibender** | Firmen mit Rechtsform, Firmenbuch/Handelsregister, UID |
 | **C: Privatperson** | Privatpersonen ohne gewerbliche Tätigkeit |
 
-### Variante aktivieren
+### Variante wechseln
 
-Öffne `frontend/impressum.html` und entferne die HTML-Kommentare (`<!-- -->`) um die gewünschte Variante:
+Die Varianten B und C sind in `frontend/impressum.html` in HTML-Kommentare (`<!--` … `-->`) eingeschlossen. Zum Wechseln die Kommentarzeichen um die gewünschte Variante entfernen und Variante A auskommentieren:
 
 ```html
-<!-- Variante B aktivieren: Kommentare entfernen -->
+<!--
 <div class="impressum-section" id="variant-firma">
     ...
 </div>
+-->
 ```
 
 ### Pflichtangaben ausfüllen
 
-Ersetze alle Platzhalter in eckigen Klammern:
+Die Vorlage ist länderneutral formuliert. Ersetze alle Platzhalter in eckigen Klammern, z. B.:
 
 | Platzhalter | Beispiel |
 |---|---|
-| `[Vollständiger Name laut Statuten]` | Laufverein Musterstadt |
-| `[ZVR-Nummer einfügen]` | 123456789 |
-| `[Ort der Hauptniederlassung]` | Wien |
-| `[Name]` (Obmann etc.) | Max Mustermann |
-| `[Straße, PLZ, Ort]` | Musterstraße 1, 1010 Wien |
+| `[Vollständiger Vereinsname laut Satzung]` | Laufverein Musterstadt |
+| `[Vereinsregisternummer / ZVR-Zahl / VR-Nummer je nach Land]` | ZVR 123456789 |
+| `[Ort der Hauptniederlassung, Land]` | Wien, Österreich |
+| `[Name]` (Vorsitz / Stellvertretung) | Max Mustermann |
+| `[Straße, PLZ, Ort, Land]` | Musterstraße 1, 1010 Wien, Österreich |
 | `[E-Mail-Adresse]` | kontakt@meinverein.at |
+| `[Zuständige Behörde gemäß nationalem Vereinsrecht]` | Landespolizeidirektion Wien |
+| `[Nationales Vereinsgesetz …]` | Vereinsgesetz 2002 (AT) |
 
 ---
 
 ## Datenschutzerklärung (DSGVO)
 
-Die App verarbeitet personenbezogene Daten (Namen, Zeiten der Teilnehmer) und benötigt daher eine **Datenschutzerklärung gemäß DSGVO**.
+Die App verarbeitet personenbezogene Daten (Namen, Kategorien, Zeiten, Unterschriften der Teilnehmer) und benötigt daher eine **Datenschutzerklärung gemäß DSGVO**.
 
 Die vorgefertigte Seite `frontend/datenschutz.html` deckt folgende Punkte ab:
 
-1. **Verantwortlicher** – Deine Kontaktdaten
-2. **Datenerhebung** – Serverlog-Daten und Anmeldedaten
-3. **Ergebnislisten** – Rechtsgrundlage für die Veröffentlichung
-4. **Speicherdauer** – Wie lange Daten gespeichert werden
-5. **Betroffenenrechte** – Auskunft, Löschung, Widerspruch (Art. 15–21 DSGVO)
-6. **Hosting** – Wo die Daten gespeichert werden
+1. **Verantwortlicher** (Art. 13 Abs. 1 lit. a)
+2. **Erhobene Daten und Zwecke** – Serverprotokolle, Anmeldedaten, öffentliche Ergebnislisten, Admin-Sessions (Cookies)
+3. **Empfänger der Daten**
+4. **Betroffenenrechte** (Art. 15–22)
+5. **Zuständige Datenschutzbehörde** (Art. 77)
+6. **Hosting & Datensicherheit**
+7. **Aktualität der Erklärung**
 
 ### Pflichtangaben ausfüllen
 
-In `frontend/datenschutz.html` unter **Abschnitt 1 (Verantwortlicher)**:
+Abschnitt 1 (Verantwortlicher):
 
 ```html
-[Name des Vereins/Unternehmens]
+[Name des Vereins / Unternehmens / Person]
 [Straße Hausnummer]
-[PLZ Ort]
+[PLZ Ort, Land]
 E-Mail: [E-Mail-Adresse]
 ```
 
-Unter **Abschnitt 6 (Hosting)**:
+Abschnitt 6 (Hosting):
 
 ```html
-Diese Webseite wird auf [Eigenem Server / Name des Hosters einfügen] gehostet.
+Diese Webseite wird auf [Eigenem Server / Name des Hosters, Land] gehostet.
 ```
+
+### Externe Dienste prüfen
+
+Das Frontend lädt Bibliotheken und Schriften von Drittanbietern. Dabei wird die IP-Adresse der Besucher an diese Anbieter übertragen:
+
+| Anbieter | Zweck |
+|---|---|
+| jsDelivr (`cdn.jsdelivr.net`) | Excel-Export, PDF-Erzeugung, Unterschriften-Feld |
+| cdnjs / Cloudflare (`cdnjs.cloudflare.com`) | PDF-Vorschau (pdf.js) |
+| Iconify (`code.iconify.design`, Icon-API) | Symbole |
+| Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | Schriftarten |
+| QR Server (`api.qrserver.com`) | QR-Code für den Kiosk-Link (nur im Admin-Bereich) |
+
+Diese Dienste werden in der mitgelieferten Datenschutzerklärung **nicht** genannt. Entweder in Abschnitt 3 (Empfänger) ergänzen oder die Dateien selbst hosten.
 
 ---
 
 ## Wichtiger Hinweis
 
-> ⚠️ Die bereitgestellten Vorlagen sind eine **Orientierungshilfe** und ersetzen keine Rechtsberatung. Für eine verbindliche rechtliche Prüfung wende dich an einen Anwalt oder die Wirtschaftskammer Österreich (WKO).
+> ⚠️ Die bereitgestellten Vorlagen sind eine **Orientierungshilfe** und ersetzen keine Rechtsberatung. Für eine verbindliche Prüfung wende dich an einen Anwalt oder deine Interessenvertretung (z. B. WKO).
+

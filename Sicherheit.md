@@ -2,37 +2,28 @@
 
 ---
 
-## Admin-Passwort ändern
+## Admin-Zugang
 
-Das Standard-Passwort `password` **muss** vor dem produktiven Einsatz geändert werden.
+Ein Standardpasswort gibt es nicht mehr. Der erste Admin wird über `ADMIN_USER`/`ADMIN_PASS` angelegt; ohne `ADMIN_PASS` erzeugt das Backend ein zufälliges Initialpasswort und schreibt es ins Log (siehe [Konfiguration](Konfiguration)).
 
-### Option 1: `users.json` direkt bearbeiten
-
-```json
-{
-  "admin": "mein-sicheres-passwort-2026!"
-}
-```
-
-### Option 2: Umgebungsvariablen (Docker)
-
-```yaml
-# docker-compose.yml
-environment:
-  - ADMIN_USER=meinadmin
-  - ADMIN_PASS=mein-sicheres-passwort-2026!
-  - SECRET_KEY=zufaelliger-langer-string-hier-einfuegen
-```
+- Passwörter müssen mindestens **8 Zeichen** lang sein.
+- Passwörter werden nur als Hash gespeichert (`scrypt`/`pbkdf2` über Werkzeug). Alte Klartext-Passwörter aus früheren Versionen werden beim Migrieren automatisch gehasht.
+- Eigenes Passwort ändern: **Einstellungen → Mein Profil**.
 
 ---
 
 ## Secret Key
 
-Der `SECRET_KEY` wird für die Verschlüsselung der Admin-Sessions verwendet. Ein unsicherer Key ermöglicht es Angreifern, Admin-Sessions zu fälschen.
+Der `SECRET_KEY` signiert die Session-Cookies. Wer ihn kennt, kann sich als beliebiger Benutzer ausgeben.
+
+- In Produktion/Docker verweigert das Backend den Start ohne `SECRET_KEY` (oder mit dem Platzhalter `change-me-before-production`).
+- Ein Wechsel des Keys meldet alle Benutzer ab.
 
 ### Sicheren Key generieren
 
 ```bash
+openssl rand -hex 32
+# oder
 python3 -c "import secrets; print(secrets.token_hex(32))"
 ```
 
@@ -40,39 +31,56 @@ python3 -c "import secrets; print(secrets.token_hex(32))"
 
 ## HTTPS
 
-Für den produktiven Betrieb ist HTTPS **dringend empfohlen**, da sonst Passwörter im Klartext übertragen werden.
+Für den produktiven Betrieb ist HTTPS **dringend empfohlen**, sonst gehen Passwörter und Session-Cookies im Klartext über das Netz. Einrichtung siehe [Installation → Reverse Proxy](Installation#reverse-proxy-https). Danach `SESSION_COOKIE_SECURE=true` setzen.
 
-Empfohlene Lösung: **Caddy** (automatisches HTTPS mit Let's Encrypt)
+---
 
-```
-# Caddyfile
-deine-domain.at {
-    reverse_proxy /race/* localhost:5002
-    reverse_proxy /auth/* localhost:5002
-    reverse_proxy /public/* localhost:5002
-    reverse_proxy * localhost:80
-}
-```
+## Eingebaute Schutzmaßnahmen
+
+| Maßnahme | Details |
+|---|---|
+| **Login-Rate-Limit** | max. 20 Login-Versuche pro Minute und IP |
+| **Konto-Sperre** | nach 5 Fehlversuchen (IP + Benutzer) für 5 Minuten gesperrt |
+| **Anmelde-Rate-Limit** | max. 10 öffentliche Anmeldungen pro Minute und IP |
+| **Passwortänderung** | max. 10 Anfragen pro Minute und IP |
+| **Größenlimits** | Anfragen max. 12 MB, signierte PDFs max. 5 MB; PDFs werden auf gültigen PDF-Header geprüft |
+| **Eingabe-Prüfung** | Rennnamen, Tags, Zeitstempel, Dateinamen und Rechte werden serverseitig bereinigt; Pfade können das Datenverzeichnis nicht verlassen |
+| **Kiosk-Key** | zufälliges Token pro Rennen, zeitkonstant verglichen, nie in öffentlichen Antworten enthalten |
+| **Security-Header** | nginx: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy; Backend zusätzlich COOP |
+| **Container** | `no-new-privileges`, Backend-Port nur lokal gebunden |
+
+> ℹ️ Die Rate-Limits liegen im Speicher des Backend-Prozesses. Das Backend läuft daher bewusst mit **einem** Worker; ein Neustart setzt die Zähler zurück.
+
+Hinter einem eigenen Reverse Proxy sieht das Backend sonst nur die IP des Proxys. Bei genau einem vertrauenswürdigen Proxy davor kann `TRUST_PROXY_HEADERS=true` gesetzt werden, damit die echte Client-IP aus `X-Forwarded-For` zählt.
 
 ---
 
 ## Datei-Sicherheit
 
-- `users.json` enthält Zugangsdaten und ist in `.gitignore` eingetragen – **nicht in Git einchecken**
-- Das `data/`-Verzeichnis enthält personenbezogene Daten (Namen, Zeiten) – regelmäßig sichern
-- Signierte PDFs in `data/signed/` enthalten Unterschriften der Teilnehmer
+- `var/users.db` enthält Benutzer und Passwort-Hashes – nicht weitergeben, nicht in Git einchecken (`var/` und `data/` sind in `.gitignore`).
+- `var/races.db` und `data/` enthalten personenbezogene Daten (Namen, Zeiten, Kategorien) – regelmäßig sichern.
+- `data/signed/` enthält Unterschriften der Teilnehmer.
+- `.env` enthält den `SECRET_KEY` und das Admin-Passwort.
 
 ---
 
 ## Zugriffskontrolle
 
-Folgende Endpunkte sind **öffentlich** zugänglich (kein Login erforderlich):
+### Öffentliche Endpunkte (ohne Login)
 
 | Endpunkt | Beschreibung |
 |---|---|
-| `GET /public/races` | Liste aller nicht-versteckten Rennen |
-| `GET /public/results/<race>` | Ergebnisse eines abgeschlossenen Rennens |
-| `GET /public/info` | App-Version und Copyright |
-| `POST /public/register/<race>` | Teilnehmer-Anmeldung |
+| `GET /public/info` | App-Version, Laufzeitumgebung |
+| `GET /public/races` | Rennen für die Startseite (ohne versteckte und Kiosk-Rennen) |
+| `GET /public/race/<rennen>` | Teilnehmer + Einstellungen (versteckt → nur eingeloggt, Kiosk → nur mit Key) |
+| `GET /public/settings/<rennen>` | nur Einstellungen, gleiche Regeln |
+| `GET /public/results/<rennen>` | Ergebnisse – nur bei Status **Beendet** |
+| `POST /public/register/<rennen>` | Anmeldung – nur bei **Anmeldung offen** oder **Kiosk** (mit Key) |
+| `POST /public/kiosk/register/<rennen>` | Kiosk-Daten mit Key abrufen |
+| `GET /public/template/<rennen>` | PDF-Vorlage des Anmeldeformulars |
 
-Alle anderen Endpunkte (`/race/`, `/auth/`) erfordern einen Admin-Login.
+### Geschützte Endpunkte
+
+Alle Endpunkte unter `/race/` und `/auth/users`, `/auth/profile`, `/auth/update/*` erfordern einen Login **und** die passende Berechtigung (z. B. `can_start` für Start, `can_edit_settings` für Einstellungen). Details: [Benutzer & Rechte](Benutzerverwaltung).
+
+Die vollständige API-Beschreibung zeigt die Swagger-Oberfläche unter `http://<server>:5002/`. Wer sie nicht öffentlich anbieten will, setzt `DISABLE_SWAGGER_DOC=true`.

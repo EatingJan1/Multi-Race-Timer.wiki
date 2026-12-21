@@ -1,6 +1,6 @@
 # 👤 Benutzerhandbuch
 
-Diese Seite richtet sich an **Anwender** (Zeitnehmer, Veranstalter), die das System im Alltag bedienen.
+Diese Seite richtet sich an **Anwender** (Zeitnehmer, Veranstalter), die das System im Alltag bedienen. Welche Funktionen sichtbar sind, hängt von den eigenen Rechten ab (siehe [Benutzer & Rechte](Benutzerverwaltung)).
 
 ---
 
@@ -9,29 +9,22 @@ Diese Seite richtet sich an **Anwender** (Zeitnehmer, Veranstalter), die das Sys
 1. Öffne die App-URL im Browser
 2. Klicke auf **„Admin Login"** (oben rechts auf der Startseite)
 3. Gib Benutzername und Passwort ein
-4. Du wirst automatisch zur Admin-Oberfläche weitergeleitet
+4. Du wirst zur Admin-Oberfläche weitergeleitet
+
+Eine Anmeldung bleibt standardmäßig 12 Stunden gültig. Läuft sie ab, erscheint das Login-Fenster automatisch wieder.
 
 ---
 
 ## 2. Rennen erstellen
 
-1. Klicke auf das **„+"** (Neu) Symbol in der Steuerleiste
-2. Wähle Hochladen oder Leere Tabelle und vergebe einen namen
-3. Das Rennen erscheint in der Auswahlliste
+Klicke in der Steuerleiste auf **„Neu"** und wähle:
 
-### Per CSV/Excel importieren
+- **Leere Tabelle erstellen** → Namen vergeben (z. B. `Lauf_2026`), Teilnehmer danach manuell eintragen
+- **CSV/XLSX Import** → Datei hochladen; der Dateiname wird zum Rennnamen, die Teilnehmer werden übernommen (siehe unten)
 
-1. Klicke auf das **Import-Symbol** (Neu-Button)
-2. Wähle eine `.csv` oder `.xlsx` Datei aus
-3. Bei `.xlsx` müssen die Spalten Überschriften haben:
-   - `Name` oder `Full Name` → Name
-   - `Startnummer`, `Startnr.` oder `#` → Startnummer
-   - `Kategorie` oder `Tags` → Kategorien
-4. Bei `.csv` ist werden keine Überschriften verwendet
-   - Erste Spalte → Name
-   - Zweite Spalte → Startnummer
-   - Dritte Spalte → Kategorien
+Das Rennen erscheint anschließend in der Auswahlliste.
 
+> ℹ️ Leerzeichen und Sonderzeichen im Namen werden automatisch durch Unterstriche ersetzt.
 
 ---
 
@@ -39,15 +32,23 @@ Diese Seite richtet sich an **Anwender** (Zeitnehmer, Veranstalter), die das Sys
 
 ### Manuell hinzufügen
 
-1. Aktiviere den **Bearbeitungs-Modus** (Zahnrad → Bearbeitungs-Modus einschalten)
+1. Aktiviere den **Bearbeitungs-Modus** (Einstellungen → Bearbeitungs-Modus)
 2. Klicke auf **„+ Teilnehmer hinzufügen"**
 3. Fülle Name, Startnummer und Kategorien aus
 
+### Per CSV/Excel importieren
 
+1. Klicke auf **„Neu" → „CSV/XLSX Import"** (neues Rennen) bzw. auf den Import im geöffneten Rennen (Teilnehmer ergänzen) und wähle eine `.csv`- oder `.xlsx`-Datei
+2. Die **erste Zeile muss Spaltenüberschriften** enthalten (bei CSV getrennt durch `,` oder `;`). Erkannt werden:
+   - `Name` oder `Full Name` → Name
+   - `Startnummer`, `Startnr.` oder `#` → Startnummer
+   - `Kategorie` oder `Tags` → Kategorien (getrennt durch Komma oder Leerzeichen)
+   - `Dauer`, `Duration` oder `Zeit` → bereits bekannte Zeit (optional)
+3. In der **Vorschau** wählst du aus, welche Personen übernommen werden. Bereits vergebene Startnummern werden auf die nächste freie Nummer im Startnummern-Bereich umgelegt.
 
 ### Teilnehmer bearbeiten
 
-Im Bearbeitungs-Modus erscheint in jeder Zeile ein ✏️-Symbol.
+Im Bearbeitungs-Modus erscheint in jeder Zeile ein ✏️-Symbol. Dort lassen sich Name, Startnummer, Kategorien und Zeiten ändern.
 
 ---
 
@@ -55,59 +56,66 @@ Im Bearbeitungs-Modus erscheint in jeder Zeile ein ✏️-Symbol.
 
 ### Ablauf
 
-1. Wähle einen Teilnehmer aus der Liste (Klick auf die Zeile oder Pfeiltasten)
-2. Der Teilnehmer erscheint im **Aktiv-Bereich** oben
-3. Drücke **„START DRÜCKEN"** → Startzeit wird gespeichert
-4. Drücke **„STOP DRÜCKEN"** → Endzeit und Dauer werden berechnet
+1. Wähle einen Teilnehmer aus der Liste (Klick auf die Zeile oder **Pfeiltasten ↑/↓**)
+2. Der Teilnehmer erscheint im **Aktiv-Bereich** oben, die laufende Zeit wird live angezeigt
+3. Drücke **„START"** → Startzeit wird gespeichert
+4. Drücke **„STOP"** → Endzeit und Dauer werden berechnet
+5. Statt der Buttons kann auch die **Leertaste** verwendet werden (Start bzw. Stop)
+6. Nach dem Stoppen springt die Auswahl automatisch zum nächsten Teilnehmer (nach Startnummer), der noch keine Endzeit hat
 
-`Start und Stop kann auch über die Leertaste aktiviert werden´
+Wird ein bereits beendeter Teilnehmer erneut gestartet, beginnt ein neuer Lauf (alte End-Zeit und Dauer werden verworfen).
+
+Die Tabelle aktualisiert sich regelmäßig von selbst – mehrere Zeitnehmer können also gleichzeitig an verschiedenen Geräten arbeiten (z. B. einer am Start, einer im Ziel).
 
 ### Verzögerter Start (Beep-Countdown)
 
-Aktiviere im Einstellungs-Menü **„Verzögerter Start"**. Nach dem Drücken ertönt ein Countdown-Beep, bevor die Zeit läuft.
+Aktiviere in den Einstellungen **„Verzögerter Start"**. Nach dem Drücken auf Start ertönt ein Countdown-Signal, die Zeit startet **3 Sekunden** später.
 
 ### Zeiten manuell korrigieren
 
-Im Bearbeitungs-Modus kannst du Start- und Endzeiten direkt in der Tabelle bearbeiten.
-**⚠️ Coming soon **
+Im Bearbeitungs-Modus lassen sich Start-/Endzeit oder direkt die Dauer eines Teilnehmers bearbeiten. Über das Symbol neben der Dauer kann eine manuell eingetragene Dauer gelöscht werden – sie wird dann wieder aus den Zeitstempeln berechnet.
 
 ---
 
 ## 5. Kategorien (Tags) filtern
 
-Über das **Kategorien-Dropdown** in der Steuerleiste kannst du die Tabelle nach einer Kategorie filtern (z.B. nur „U18" anzeigen).
+Über das **Kategorien-Dropdown** in der Steuerleiste kannst du die Tabelle nach einer Kategorie filtern (z. B. nur „U18").
 
 ---
 
 ## 6. Renn-Status verwalten
 
-Im Einstellungs-Menü (Zahnrad) → **„Status des Rennens"**:
+Einstellungen → **Renn-Einstellungen → „Status des Rennens"**:
 
-| Status | Beschreibung |
-|---|---|
-| **Vorbereitung (Privat)** | Rennen ist nur für Admins sichtbar |
-| **Kiosk Modus** | Anmeldung nur im Kiosk Modus möglich |
-| **Anmeldung Offen** | Öffentliche Anmeldung ist möglich |
-| **Anmeldung geschlossen** | Anmeldung gesperrt, Teilnehmerliste öffentlich |
-| **Rennen Beendet** | Ergebnisliste ist öffentlich einsehbar |
-| **Versteckt** | Rennen ist nirgendwo sichtbar |
+| Status | Startseite | Anmeldung | Teilnehmer-/Ergebnisliste |
+|---|---|---|---|
+| **Privat/Vorbereitung** | sichtbar (Badge „Vorbereitung") | nein | Teilnehmerliste abrufbar ¹ |
+| **Anmeldung Offen** | sichtbar | öffentlich möglich | – |
+| **Kiosk Anmeldung** | nicht sichtbar | nur über den Kiosk-Link (siehe [Kiosk-Modus](Kiosk-Modus)) | – |
+| **Anmelde-Stopp** | sichtbar | gesperrt | Teilnehmerliste öffentlich |
+| **Ausgeblendet** | nicht sichtbar | gesperrt | nur für eingeloggte Benutzer |
+| **Beendet** | sichtbar unter Ergebnissen | gesperrt | offizielle Ergebnisliste öffentlich |
+
+¹ Trotz der Bezeichnung „Privat" ist ein Rennen in Vorbereitung derzeit auf der Startseite sichtbar und seine Teilnehmerliste öffentlich abrufbar. Wer ein Rennen wirklich verbergen will, nutzt **Ausgeblendet**.
+
+### Startnummern-Bereich
+
+Unter **Startnummern Bereich (Von – Bis)** legst du fest, welche Nummern bei Online-/Kiosk-Anmeldung und beim Import automatisch vergeben werden. Es wird immer die niedrigste freie Nummer genommen. Ist der Bereich voll, schlägt die Anmeldung mit einer Meldung fehl.
 
 ---
 
-## 7. Anmeldung
+## 7. Wertung
 
-Über das Einstellungs-Menü kann du dir dein eigenes Anmelde Formular konfigurieren.
+Unter **Event & Anmeldung → Statistik & Wertung** wählst du, wie die öffentliche Rangliste berechnet wird: **Bestzeit** und/oder **Durchschnitt**.
 
-Über dieses können ein Startnummer Bereich festgelegt werden, Name usw. Automatisch ins Rennen Eingepflegt werden.
-Die Formulare können dann im Bearbeitungsbereich aufgerufen werden.
-
+---
 
 ## 8. Spalten konfigurieren
 
-Im Einstellungs-Menü kannst du Spalten ein-/ausblenden und per **Drag & Drop** neu anordnen.
+Unter **Tabellen-Konfiguration** kannst du Spalten (Startnr., Name, Status, Startzeit, Dauer, Endzeit, Platz, Rückstand) ein-/ausblenden und per **Drag & Drop** neu anordnen. Startnummer, Name und Status sind Pflichtspalten.
 
 ---
 
 ## 9. Abmelden
 
-Einstellungs-Menü (Zahnrad) → **„Abmelden"**
+Einstellungen → **„Abmelden"**

@@ -1,42 +1,29 @@
 # 🔧 Konfiguration
 
+Die Konfiguration erfolgt ausschließlich über **Umgebungsvariablen**. Bei Docker werden sie aus der Datei `.env` gelesen (Vorlage: `.env.example`).
+
+```bash
+cp .env.example .env
+```
+
 ---
 
-## Admin-Zugangsdaten
+## Erster Admin-Benutzer
 
-Die Admin-Zugangsdaten werden in der Datei `var/users.json` im Hauptverzeichnis gespeichert.
+Beim allerersten Start (leere `var/users.db`) legt das Backend einen Admin an:
 
-### Standardwerte
+| Variable | Bedeutung |
+|---|---|
+| `ADMIN_USER` | Benutzername (Standard: `admin`) |
+| `ADMIN_PASS` | Passwort. Ist es leer, wird ein **zufälliges Initialpasswort** erzeugt und im Log ausgegeben. |
 
-```json
-{
-  "admin": "password"
-}
+```bash
+docker compose logs backend | grep -i pass
 ```
 
-### Passwort ändern
+> ℹ️ `ADMIN_USER`/`ADMIN_PASS` wirken nur beim Anlegen. Spätere Passwortänderungen erfolgen in der Oberfläche unter **Einstellungen → Mein Profil**. Weitere Benutzer: siehe [Benutzer & Rechte](Benutzerverwaltung).
 
-Bearbeite die Datei `users.json` direkt:
-
-```json
-{
-  "admin": "mein-sicheres-passwort"
-}
-```
-
-Oder setze Umgebungsvariablen (empfohlen für Docker):
-
-```yaml
-# docker-compose.yml
-services:
-  backend:
-    environment:
-      - ADMIN_USER=admin
-      - ADMIN_PASS=mein-sicheres-passwort
-      - SECRET_KEY=ein-langer-zufaelliger-string
-```
-
-> ⚠️ Die Datei `users.json` sollte **nicht** in Git eingecheckt werden (ist bereits in `.gitignore`).
+Eine Datei `users.json` gibt es nicht mehr – Benutzer und Passwort-Hashes liegen in `var/users.db`.
 
 ---
 
@@ -44,10 +31,21 @@ services:
 
 | Variable | Standard | Beschreibung |
 |---|---|---|
-| `ADMIN_USER` | `admin` | Benutzername für den Admin-Login |
-| `ADMIN_PASS` | `password` | Passwort für den Admin-Login |
-| `SECRET_KEY` | `super-secret-key-change-me` | Flask Session Secret Key – **unbedingt ändern!** |
-| `FLASK_ENV` | `development` | `production` für den Produktivbetrieb |
+| `SECRET_KEY` | – | Signiert die Session-Cookies. **Pflicht in Produktion/Docker** – ohne startet das Backend nicht. Lokal wird sonst pro Start ein temporärer Key erzeugt (alle Logins verfallen beim Neustart). |
+| `ADMIN_USER` | `admin` | Name des ersten Admins |
+| `ADMIN_PASS` | – | Passwort des ersten Admins (mind. 8 Zeichen) |
+| `FLASK_ENV` / `ENV` | – | `production` erzwingt einen gesetzten `SECRET_KEY` (Name `FLASK_ENV` aus Kompatibilitätsgründen beibehalten) |
+| `SESSION_COOKIE_SECURE` | `false` | `true` bei HTTPS – Cookie wird dann nur verschlüsselt übertragen |
+| `SESSION_COOKIE_SAMESITE` | `lax` | SameSite-Attribut des Session-Cookies |
+| `SESSION_TTL_HOURS` | `12` | Gültigkeit einer Anmeldung in Stunden |
+| `CORS_ALLOWED_ORIGINS` | localhost-Varianten | Kommagetrennte Liste erlaubter Origins, z. B. `https://deine-domain.at` |
+| `MAX_PDF_SIZE_BYTES` | `5242880` (5 MB) | Maximale Größe eines signierten Anmelde-PDFs |
+| `MAX_CONTENT_LENGTH` | `12582912` (12 MB) | Maximale Größe einer Anfrage |
+| `TRUST_PROXY_HEADERS` | `false` | Nur auf `true` setzen, wenn **genau ein** vertrauenswürdiger Proxy vor dem Backend steht. Dann wird für Rate-Limits die IP aus `X-Forwarded-For` verwendet. |
+| `DISABLE_SELF_UPDATE` | `true` (Docker) | Schaltet die Update-Funktion in der Oberfläche ab |
+| `DISABLE_SWAGGER_DOC` | `false` | `true` blendet die Swagger-API-Doku (`/` und `/openapi.json`) aus |
+
+> ℹ️ In der mitgelieferten `docker-compose.yml` werden nur `SECRET_KEY`, `ADMIN_USER`, `ADMIN_PASS`, `CORS_ALLOWED_ORIGINS` und `SESSION_COOKIE_SECURE` aus `.env` an den Container durchgereicht. Für weitere Variablen den `environment:`-Block des Backends ergänzen.
 
 ---
 
@@ -55,11 +53,11 @@ services:
 
 | Port | Dienst | Beschreibung |
 |---|---|---|
-| `80` | Frontend (Docker) | Nginx-Webserver |
+| `80` | Frontend (Docker) | nginx – liefert die Seite aus und leitet `/api/` an das Backend weiter |
 | `8000` | Frontend (lokal) | Python HTTP-Server |
-| `5002` | Backend API | Flask REST API |
+| `5002` | Backend API | FastAPI/uvicorn; bei Docker nur auf `127.0.0.1` gebunden |
 
-Die Ports können in `docker-compose.yml` geändert werden:
+Ports in `docker-compose.yml` ändern:
 
 ```yaml
 ports:
@@ -70,12 +68,13 @@ ports:
 
 ## Versionierung
 
-Die angezeigte Version im Footer wird automatisch aus dem letzten **Git-Tag** gelesen.
+Die Version im Footer wird automatisch aus dem letzten **Git-Tag** gelesen:
 
 ```bash
-# Neue Version taggen
 git tag v1.2.0
 git push origin v1.2.0
 ```
 
-Das Backend liest den Tag beim Start via `git describe --tags --abbrev=0` und stellt ihn über den `/public/info` Endpunkt bereit.
+Das Backend liest den Tag beim Start (`git describe --tags --abbrev=0`) und stellt ihn über `GET /public/info` bereit. Im Docker-Image ist kein Git vorhanden – dort wird `v1.0.0` als Fallback angezeigt.
+
+Admins sehen in der Oberfläche einen Hinweis, wenn auf GitHub ein neueres Release verfügbar ist.
