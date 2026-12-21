@@ -41,7 +41,7 @@ Eine Datei `users.json` gibt es nicht mehr – Benutzer und Passwort-Hashes lieg
 | `CORS_ALLOWED_ORIGINS` | localhost-Varianten | Kommagetrennte Liste erlaubter Origins, z. B. `https://deine-domain.at` |
 | `MAX_PDF_SIZE_BYTES` | `5242880` (5 MB) | Maximale Größe eines signierten Anmelde-PDFs |
 | `MAX_CONTENT_LENGTH` | `12582912` (12 MB) | Maximale Größe einer Anfrage |
-| `TRUST_PROXY_HEADERS` | `false` | Nur auf `true` setzen, wenn **genau ein** vertrauenswürdiger Proxy vor dem Backend steht. Dann wird für Rate-Limits die IP aus `X-Forwarded-For` verwendet. |
+| `TRUST_PROXY_HEADERS` | `false` (Docker: `true`) | Nur auf `true` setzen, wenn **genau ein** vertrauenswürdiger Proxy vor dem Backend steht. Dann wird für Rate-Limits und Login-Sperre die IP aus `X-Forwarded-For` verwendet. In `docker-compose.yml` ist das nginx-Frontend dieser Proxy, daher steht es dort auf `true`. |
 | `DISABLE_SELF_UPDATE` | `true` (Docker) | Schaltet die Update-Funktion in der Oberfläche ab |
 | `DISABLE_SWAGGER_DOC` | `false` | `true` blendet die Swagger-API-Doku (`/` und `/openapi.json`) aus |
 

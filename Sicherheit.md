@@ -45,13 +45,15 @@ Für den produktiven Betrieb ist HTTPS **dringend empfohlen**, sonst gehen Passw
 | **Passwortänderung** | max. 10 Anfragen pro Minute und IP |
 | **Größenlimits** | Anfragen max. 12 MB, signierte PDFs max. 5 MB; PDFs werden auf gültigen PDF-Header geprüft |
 | **Eingabe-Prüfung** | Rennnamen, Tags, Zeitstempel, Dateinamen und Rechte werden serverseitig bereinigt; Pfade können das Datenverzeichnis nicht verlassen |
+| **Formular-HTML** | das im Formular-Designer erstellte HTML wird serverseitig auf erlaubte Elemente gefiltert (keine Skripte, Event-Handler oder `javascript:`-Links), auch bei schon gespeicherten Formularen |
+| **Rechte pro Rennen** | Manager können auch pro Rennen nur Rechte vergeben, die sie für dieses Rennen selbst haben |
 | **Kiosk-Key** | zufälliges Token pro Rennen, zeitkonstant verglichen, nie in öffentlichen Antworten enthalten |
 | **Security-Header** | nginx: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy; Backend zusätzlich COOP |
 | **Container** | `no-new-privileges`, Backend-Port nur lokal gebunden |
 
 > ℹ️ Die Rate-Limits liegen im Speicher des Backend-Prozesses. Das Backend läuft daher bewusst mit **einem** Worker; ein Neustart setzt die Zähler zurück.
 
-Hinter einem eigenen Reverse Proxy sieht das Backend sonst nur die IP des Proxys. Bei genau einem vertrauenswürdigen Proxy davor kann `TRUST_PROXY_HEADERS=true` gesetzt werden, damit die echte Client-IP aus `X-Forwarded-For` zählt.
+Hinter einem eigenen Reverse Proxy sieht das Backend sonst nur die IP des Proxys. Bei genau einem vertrauenswürdigen Proxy davor kann `TRUST_PROXY_HEADERS=true` gesetzt werden, damit die echte Client-IP aus `X-Forwarded-For` zählt. Im Docker-Setup ist das bereits gesetzt (nginx ist der Proxy). Ohne diese Einstellung würden sich alle Besucher eine IP teilen – fünf falsche Logins von irgendwem würden dann auch den echten Admin für fünf Minuten aussperren. Steht vor nginx noch ein weiterer Proxy (z. B. für HTTPS), muss nginx die echte IP von dort übernehmen (`real_ip`-Modul).
 
 ---
 
